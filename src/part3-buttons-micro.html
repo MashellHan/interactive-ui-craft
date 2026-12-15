@@ -1,0 +1,206 @@
+<!-- MODULE 06: 6 BUTTON INTERACTIONS (VERIFIED VIDEO 5) -->
+<section class="section-block" id="sec-buttons">
+  <div class="section-head">
+    <div>
+      <div class="section-kicker">06 · Button Interactions · 6 Verified Patterns</div>
+      <h2>6 种高级按钮交互动效</h2>
+    </div>
+    <div class="section-desc">形变提交 · 粒子点赞 · 果冻开关（场景联动） · 长按确认（防误删） · 磁吸按钮（移动端不照搬悬停） · 展开式按钮（Speed Dial）</div>
+  </div>
+  <div class="bento-grid">
+    <!-- 01 Morph Button -->
+    <div class="card span-4" data-pattern="morph-button">
+      <div class="card-head">
+        <div><div class="card-title">01 · 形变提交 <span class="card-en">MORPH BUTTON</span></div><div class="card-sub">开通会员 → Loading → ✓ 开通成功无缝过渡</div></div>
+      </div>
+      <button class="morph-submit-btn" id="btn-pro-morph" type="button">开通 Pro 会员 · ¥19/月</button>
+      <div style="font-size:12px;color:var(--text-secondary)" id="btn-pro-status">点击体验原地状态变形与防重复提交锁定</div>
+    </div>
+
+    <!-- 02 Like Burst -->
+    <div class="card span-4" data-pattern="like-burst">
+      <div class="card-head">
+        <div><div class="card-title">02 · 粒子点赞 <span class="card-en">LIKE BURST</span></div><div class="card-sub">点击桃心缩放 + 径向彩色粒子爆发 + 数字滚动</div></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border-subtle)">
+        <span style="font-size:13px;font-weight:600">商业级动效规范收藏</span>
+        <button class="btn like-burst-btn" id="btn-like-burst" type="button">
+          <span id="like-heart" style="font-size:16px">♡</span>
+          <span class="tnum" id="like-count">1,287</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 03 Jelly Toggle -->
+    <div class="card span-4" data-pattern="jelly-toggle">
+      <div class="card-head">
+        <div><div class="card-title">03 · 果冻开关 <span class="card-en">JELLY TOGGLE</span></div><div class="card-sub">弹性果冻形变 + 场景视觉联动（客厅主灯）</div></div>
+      </div>
+      <div class="jelly-room" id="jelly-room">
+        <div>
+          <div style="font-size:13px;font-weight:700" id="jelly-label">客厅主灯 · 已关闭</div>
+          <div style="font-size:11px;color:var(--text-secondary)">2700K 暖光 · 切换看果冻回弹</div>
+        </div>
+        <button class="jelly-switch" id="btn-jelly-toggle" type="button" role="switch" aria-checked="false" aria-label="客厅主灯开关">
+          <div class="jelly-knob"></div>
+        </button>
+      </div>
+    </div>
+
+    <!-- 04 Hold to Confirm -->
+    <div class="card span-4" data-pattern="hold-to-confirm">
+      <div class="card-head">
+        <div><div class="card-title">04 · 长按确认 <span class="card-en">HOLD TO CONFIRM</span></div><div class="card-sub">高危删除需长按蓄力 900ms，提前松手自动撤销</div></div>
+        <span class="badge badge-danger" id="hold-badge">防误触</span>
+      </div>
+      <button class="hold-btn" id="btn-hold-confirm" type="button">
+        <div class="hold-fill" id="hold-fill"></div>
+        <span id="hold-text">按住 0.9s 永久删除「生产备份.sql」</span>
+      </button>
+    </div>
+
+    <!-- 05 Magnetic Button -->
+    <div class="card span-4" data-pattern="magnetic-button">
+      <div class="card-head">
+        <div><div class="card-title">05 · 磁吸按钮 <span class="card-en">MAGNETIC BUTTON</span></div><div class="card-sub">桌面光标磁吸跟随；移动端保留普通点击、不照搬悬停</div></div>
+        <span class="badge">pointer: fine</span>
+      </div>
+      <div class="mag-zone" id="mag-zone">
+        <button class="mag-btn" id="btn-magnetic" type="button">移动鼠标靠近体验磁吸</button>
+      </div>
+    </div>
+
+    <!-- 06 Speed Dial -->
+    <div class="card span-4" data-pattern="speed-dial">
+      <div class="card-head">
+        <div><div class="card-title">06 · 展开式按钮 <span class="card-en">SPEED DIAL</span></div><div class="card-sub">悬浮主按钮点击展开快捷子操作组</div></div>
+        <span class="badge" id="sd-badge">待命</span>
+      </div>
+      <div class="sd-stage" id="sd-stage">
+        <div class="sd-actions">
+          <button class="btn btn-sm" data-sd="新建笔记" type="button">✎ 笔记</button>
+          <button class="btn btn-sm" data-sd="收藏书签" type="button">★ 书签</button>
+          <button class="btn btn-sm" data-sd="添加待办" type="button">☑ 待办</button>
+        </div>
+        <button class="sd-fab" id="btn-speed-dial" type="button" aria-label="展开快捷操作">+</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 07: 12 APP MICRO-INTERACTION DETAILS (VERIFIED VIDEO 3) -->
+<section class="section-block" id="sec-micro-ux">
+  <div class="section-head">
+    <div>
+      <div class="section-kicker">07 · Micro-UX Polish · 12 Verified Details (4 × 3)</div>
+      <h2>12 个让 App 立刻拥有高级感的微交互细节</h2>
+    </div>
+    <div class="section-desc">完整覆盖 4 大组 × 3 项：按钮质感（按压回弹/弹性开关/绘制勾选）· 跟手反馈（跟手波纹/点赞微动效/液态滑块）· 流畅体验（缓动数字/等高骨架屏/3D翻面）· 引导感知（汉堡变形/堆叠卡片/分段抽屉）</div>
+  </div>
+  <div class="bento-grid">
+    <!-- Group 1: 按钮质感 -->
+    <div class="card span-3">
+      <div class="card-title">A · 按钮质感 <span class="card-en">TACTILE</span></div>
+      <div class="micro-item" data-pattern="micro-01-spring-press">
+        <div class="micro-label"><span>01 按压回弹</span><span style="color:var(--text-muted)">阻尼弹簧</span></div>
+        <button class="spring-btn" id="m-spring-btn" type="button">按下去松手看回弹</button>
+      </div>
+      <div class="micro-item" data-pattern="micro-02-elastic-switch">
+        <div class="micro-label"><span>02 弹性开关</span><span style="color:var(--text-muted)">先拉椭圆再回弹</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span style="font-size:12px;color:var(--text-secondary)" id="m-switch-txt">静音模式：关</span>
+          <button class="jelly-switch" id="m-elastic-switch" type="button" aria-label="弹性开关"><div class="jelly-knob"></div></button>
+        </div>
+      </div>
+      <div class="micro-item" data-pattern="micro-03-draw-check">
+        <div class="micro-label"><span>03 绘制勾选</span><span style="color:var(--text-muted)">SVG 描边</span></div>
+        <button class="btn btn-sm check-btn checked" id="m-check-btn" type="button" style="justify-content:flex-start">
+          <svg class="check-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+          <span>点击重播一笔画出对勾</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Group 2: 跟手反馈 -->
+    <div class="card span-3">
+      <div class="card-title">B · 跟手反馈 <span class="card-en">RESPONSIVE</span></div>
+      <div class="micro-item" data-pattern="micro-04-pointer-ripple">
+        <div class="micro-label"><span>04 跟手波纹</span><span style="color:var(--text-muted)">真实点击坐标</span></div>
+        <button class="ripple-surface" id="m-ripple-btn" type="button">点击任意位置扩散波纹</button>
+      </div>
+      <div class="micro-item" data-pattern="micro-05-restrained-like">
+        <div class="micro-label"><span>05 点赞微动效</span><span style="color:var(--text-muted)">克制收住</span></div>
+        <button class="btn btn-sm" id="m-like-btn" type="button">♥ 克制缩放回弹 (<span class="tnum" id="m-like-num">42</span>)</button>
+      </div>
+      <div class="micro-item" data-pattern="micro-06-liquid-slider">
+        <div class="micro-label"><span>06 液态滑块</span><span style="color:var(--text-muted)">弹性气泡读数</span></div>
+        <div class="liquid-slider-wrap">
+          <div class="liquid-bubble tnum" id="m-slider-bubble" style="left:64%">64%</div>
+          <input id="m-liquid-slider" type="range" min="0" max="100" value="64" style="width:100%;accent-color:var(--accent)" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Group 3: 流畅体验 -->
+    <div class="card span-3">
+      <div class="card-title">C · 流畅体验 <span class="card-en">FLUIDITY</span></div>
+      <div class="micro-item" data-pattern="micro-07-eased-counter">
+        <div class="micro-label"><span>07 缓动数字滚动</span><button class="btn btn-sm" id="m-roll-btn" type="button" style="padding:2px 8px">重播</button></div>
+        <div class="tnum" id="m-counter-val" style="font-size:22px;font-weight:800;color:var(--accent)">¥128,450</div>
+      </div>
+      <div class="micro-item" data-pattern="micro-08-equal-skeleton">
+        <div class="micro-label"><span>08 等高骨架屏</span><button class="btn btn-sm" id="m-skel-toggle" type="button" style="padding:2px 8px">切换</button></div>
+        <div class="skeleton-box" id="m-skel-box">
+          <div style="font-size:13px;font-weight:700">Zero-CLS 实测卡片（固定 74px）</div>
+          <div style="font-size:11px;color:var(--text-secondary)">切换骨架态时下方按钮纹丝不动，杜绝布局跳动。</div>
+        </div>
+        <div style="font-size:11px;padding:5px 8px;border-radius:7px;background:var(--surface-1);text-align:center">下方锚定操作栏（零位移）</div>
+      </div>
+      <div class="micro-item" data-pattern="micro-09-3d-card-flip">
+        <div class="micro-label"><span>09 3D 卡片翻面</span><span style="color:var(--text-muted)">背面字绝不镜像</span></div>
+        <div class="flip-scene" id="m-flip-scene">
+          <div class="flip-card">
+            <div class="flip-face"><strong>正面 · 点击翻转</strong><span style="font-size:11px;color:var(--text-secondary)">backface-visibility: hidden</span></div>
+            <div class="flip-face flip-back"><strong>背面 · 正向清晰可读</strong><span style="font-size:11px;color:var(--text-secondary)">独立 rotateY(180deg)，绝不镜像</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group 4: 引导感知 -->
+    <div class="card span-3">
+      <div class="card-title">D · 引导感知 <span class="card-en">AFFORDANCE</span></div>
+      <div class="micro-item" data-pattern="micro-10-hamburger-morph">
+        <div class="micro-label"><span>10 汉堡菜单变形</span><span style="color:var(--text-muted)">三杠 → ×</span></div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <button class="burger-btn" id="m-burger-btn" type="button" aria-label="菜单变形"><span></span><span></span><span></span></button>
+          <span style="font-size:12px;color:var(--text-secondary)" id="m-burger-txt">点击切换菜单形态</span>
+        </div>
+      </div>
+      <div class="micro-item" data-pattern="micro-11-stacked-cards">
+        <div class="micro-label"><span>11 堆叠卡片滑动</span><span style="color:var(--text-muted)">下张提前露边</span></div>
+        <div class="deck-wrap" id="m-deck-wrap">
+          <div class="deck-card next" id="m-deck-next"><strong style="font-size:12px">02 · 下一张提前露边</strong><div style="font-size:11px;color:var(--text-secondary)">暗示可继续切卡</div></div>
+          <div class="deck-card front" id="m-deck-front"><strong style="font-size:12px">01 · 点击切换卡片 →</strong><div style="font-size:11px;color:var(--text-secondary)">右侧露边提供天然滑动引导</div></div>
+        </div>
+      </div>
+      <div class="micro-item" data-pattern="micro-12-snap-drawer">
+        <div class="micro-label"><span>12 分段式底部抽屉</span><span style="color:var(--text-muted)">半屏/全屏停靠</span></div>
+        <div class="drawer-stage">
+          <div style="padding:8px 10px;font-size:11px;color:var(--text-muted)">地图 / 底层预览区</div>
+          <div class="snap-drawer" id="m-snap-drawer" style="height:44px">
+            <div class="drawer-handle"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:11px;font-weight:700" id="m-drawer-lbl">收起态 · Snap 1</span>
+              <div style="display:flex;gap:4px">
+                <button class="btn btn-sm" data-snap="44" type="button" style="padding:2px 6px;font-size:10px">收起</button>
+                <button class="btn btn-sm" data-snap="74" type="button" style="padding:2px 6px;font-size:10px">半屏</button>
+                <button class="btn btn-sm" data-snap="106" type="button" style="padding:2px 6px;font-size:10px">全屏</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

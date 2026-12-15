@@ -1,0 +1,280 @@
+<!-- MODULE 01: 6 SIDEBAR INTERACTIONS -->
+<section class="section-block" id="sec-sidebar">
+  <div class="section-head">
+    <div>
+      <div class="section-kicker">01 · Navigation · 6 Sidebar Interactions</div>
+      <h2>6 种高级侧边栏交互</h2>
+    </div>
+    <div class="section-desc">滑动选中指示器 · 平滑折叠 · 手风琴子菜单 · 折叠悬浮二级菜单 · 拖拽调宽（实时 px） · 菜单拖拽排序（拾起—让位—落位）</div>
+  </div>
+  <div class="bento-grid">
+    <div class="card span-12">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Studio Workspace 商业侧边栏实验台 <span class="card-en">SIDEBAR CRAFT</span></div>
+          <div class="card-sub">点击导航看指示器滑动；收起后悬停/点击「组件库」触发 Flyout；拖动右边框调宽；拖拽收藏项体验「拾起—让位—落位」</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="badge tnum" id="sb-width-badge">264 px</span>
+          <button class="btn btn-sm" id="sb-collapse-btn" type="button">⇄ 折叠 / 展开</button>
+        </div>
+      </div>
+
+      <div class="sidebar-shell" id="sb-shell">
+        <aside class="sb-rail" id="sb-rail">
+          <div class="sb-top">
+            <div class="sb-brand">
+              <span class="avatar-dot" style="background:linear-gradient(135deg,#6366f1,#a855f7)">S</span>
+              <span class="sb-text">Studio Workspace</span>
+            </div>
+          </div>
+
+          <div class="sb-nav-wrap" id="sb-nav-wrap" data-pattern="sliding-active-indicator">
+            <div class="sb-indicator" id="sb-indicator"></div>
+            <button class="sb-item active" data-sb-nav="overview" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+              <span class="sb-text">工作台概览</span>
+            </button>
+            <button class="sb-item" data-sb-nav="analytics" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-5 4 3 5-7"/></svg>
+              <span class="sb-text">转化与指标</span>
+            </button>
+            <button class="sb-item" data-sb-nav="releases" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              <span class="sb-text">发布流水线</span>
+            </button>
+          </div>
+
+          <!-- Accordion + Collapsed Flyout -->
+          <div class="sb-acc-group open sb-flyout-anchor" id="sb-acc-group" data-pattern="accordion-and-flyout">
+            <button class="sb-item sb-acc-btn" id="sb-acc-toggle" type="button">
+              <span class="sb-acc-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                <span class="sb-text">设计组件库</span>
+              </span>
+              <svg class="sb-chevron sb-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+            <div class="sb-acc-panel">
+              <div class="sb-acc-inner">
+                <button class="sb-subitem active" data-sb-sub="Navigation" type="button">导航与转场</button>
+                <button class="sb-subitem" data-sb-sub="Forms" type="button">商业级表单</button>
+                <button class="sb-subitem" data-sb-sub="Materials" type="button">深色与液态玻璃</button>
+              </div>
+            </div>
+            <div class="sb-flyout" id="sb-flyout">
+              <div class="sb-flyout-title">FLYOUT MENU · 组件库</div>
+              <button class="sb-subitem" data-sb-sub="Navigation" type="button" style="width:100%">导航与转场</button>
+              <button class="sb-subitem" data-sb-sub="Forms" type="button" style="width:100%">商业级表单</button>
+              <button class="sb-subitem" data-sb-sub="Materials" type="button" style="width:100%">深色与液态玻璃</button>
+            </div>
+          </div>
+
+          <div class="sb-section-label">
+            <span class="sb-text">置顶快捷（拖拽排序）</span>
+          </div>
+          <div class="sb-drag-list" id="sb-drag-list" data-pattern="drag-and-drop-reordering">
+            <div class="sb-drag-item" draggable="true" data-id="fav-1"><span class="grip-dots">⋮⋮</span><span class="sb-text">Q4 增长看板</span></div>
+            <div class="sb-drag-item" draggable="true" data-id="fav-2"><span class="grip-dots">⋮⋮</span><span class="sb-text">Design Tokens</span></div>
+            <div class="sb-drag-item" draggable="true" data-id="fav-3"><span class="grip-dots">⋮⋮</span><span class="sb-text">上线验收清单</span></div>
+          </div>
+
+          <div class="sb-resizer" id="sb-resizer" title="拖拽调整侧边栏宽度" data-pattern="resizable-sidebar"></div>
+        </aside>
+
+        <div class="sb-content">
+          <div class="sb-stage-bar">
+            <div>
+              <div style="font-size:16px;font-weight:700" id="sb-active-heading">工作台概览 · Overview</div>
+              <div style="font-size:12px;color:var(--text-secondary)" id="sb-active-note">当前状态：指示器已平滑滑位 · 侧边栏宽度 264 px</div>
+            </div>
+            <div class="dnd-phase-bar" id="dnd-phase-bar">
+              <span>拖拽状态</span>
+              <span class="phase" data-phase="pick">拾起</span>
+              <span>—</span>
+              <span class="phase" data-phase="yield">让位</span>
+              <span>—</span>
+              <span class="phase on" data-phase="drop">落位</span>
+            </div>
+          </div>
+          <div class="sb-metric-row">
+            <div class="sb-mini-card"><div class="k">侧边栏模式</div><div class="v" id="sb-mode-val">展开态</div></div>
+            <div class="sb-mini-card"><div class="k">手风琴子菜单</div><div class="v" id="sb-acc-val">已展开</div></div>
+            <div class="sb-mini-card"><div class="k">快捷排序首项</div><div class="v" id="sb-top-fav">Q4 增长看板</div></div>
+          </div>
+          <div class="sb-mini-card" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+              <div style="padding:10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border-subtle)">
+                <div style="font-size:11px;font-weight:700;color:var(--accent)">01 滑动指示器</div>
+                <div style="font-size:11px;color:var(--text-secondary);margin-top:2px">点击左侧 3 项主导航平滑滑位</div>
+              </div>
+              <div style="padding:10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border-subtle)">
+                <div style="font-size:11px;font-weight:700;color:var(--accent)">02 平滑折叠</div>
+                <div style="font-size:11px;color:var(--text-secondary);margin-top:2px">收起为 72px 图标栏，主区铺开</div>
+              </div>
+              <div style="padding:10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border-subtle)">
+                <div style="font-size:11px;font-weight:700;color:var(--accent)">03 手风琴子菜单</div>
+                <div style="font-size:11px;color:var(--text-secondary);margin-top:2px">箭头旋转展开，下方自然让位</div>
+              </div>
+              <div style="padding:10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border-subtle)">
+                <div style="font-size:11px;font-weight:700;color:var(--accent)">04 悬浮二级导航</div>
+                <div style="font-size:11px;color:var(--text-secondary);margin-top:2px">折叠态悬停/点「组件库」弹浮层</div>
+              </div>
+              <div style="padding:10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border-subtle)">
+                <div style="font-size:11px;font-weight:700;color:var(--accent)">05 拖拽调宽</div>
+                <div style="font-size:11px;color:var(--text-secondary);margin-top:2px">拖动侧边栏右侧分隔线看 px 变化</div>
+              </div>
+              <div style="padding:10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border-subtle)">
+                <div style="font-size:11px;font-weight:700;color:var(--accent)">06 拖拽排序</div>
+                <div style="font-size:11px;color:var(--text-secondary);margin-top:2px">拖动左下置顶项看拾起—让位—落位</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-sm btn-primary" id="sb-demo-reorder" type="button">⇅ 模拟一次拖拽重排</button>
+              <button class="btn btn-sm" id="sb-reset-width" type="button">↺ 重置 264px</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 02 & 03: BOTTOM NAV (5) + PAGE TRANSITIONS (5) -->
+<section class="section-block" id="sec-bottom-nav">
+  <div class="section-head">
+    <div>
+      <div class="section-kicker">02 &amp; 03 · Mobile Navigation &amp; Transitions · 10 Patterns</div>
+      <h2>5 种高级底部导航 &amp; 5 种高级页面转场</h2>
+    </div>
+    <div class="section-desc">底部导航 5 招（滑动选中 / 弹性伸缩 / 悬浮玻璃 / 快捷展开 / 场景感知收缩）+ 页面转场 5 招（共享元素 / 容器变形 / 空间层级 / 手势驱动 / 遮罩揭幕）</div>
+  </div>
+  <div class="bento-grid">
+    <!-- Bottom Navigation 5 modes -->
+    <div class="card span-5">
+      <div class="card-head">
+        <div>
+          <div class="card-title">5 种高级底部导航 <span class="card-en">BOTTOM NAV</span></div>
+          <div class="card-sub">切换模式并在手机视口内点击标签或滚动内容</div>
+        </div>
+        <button class="btn btn-sm" id="bnav-sim-scroll" type="button">↓ 模拟滚动</button>
+      </div>
+      <div class="pill-tabs" id="bnav-mode-tabs">
+        <button class="pill-tab active" data-bnav-mode="sliding" type="button">01 滑动</button>
+        <button class="pill-tab" data-bnav-mode="elastic" type="button">02 弹性伸缩</button>
+        <button class="pill-tab" data-bnav-mode="floating" type="button">03 悬浮玻璃</button>
+        <button class="pill-tab" data-bnav-mode="quick" type="button">04 快捷展开</button>
+        <button class="pill-tab" data-bnav-mode="context" type="button">05 场景感知</button>
+      </div>
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-feed" id="bnav-feed">
+          <div class="feed-card colorful-1"><h4>VELVET FM · 晚间沉浸电台</h4><p id="bnav-status">当前模式：01 SLIDING INDICATOR · 点击底栏标签平滑滑动</p></div>
+          <div class="feed-card colorful-2"><h4>极简产品交互设计笔记</h4><p>悬浮玻璃底栏让画廊色彩自然透出，同时保持图标清晰可读。</p></div>
+          <div class="feed-card colorful-3"><h4>为什么场景感知导航更舒服？</h4><p>在「05 场景感知」下向下滚动正文，底栏自动收起让出视野，上滑立刻回归。</p></div>
+          <div class="feed-card"><h4>长文阅读段落 01</h4><p>好的底部导航绝不抢占内容焦点，而是通过恰到好处的微动效建立空间定位感。</p></div>
+          <div class="feed-card"><h4>长文阅读段落 02</h4><p>向上轻滑即可立刻召回导航栏，无需回到页面顶部。</p></div>
+          <div class="feed-card"><h4>长文阅读段落 03</h4><p>继续滚动测试底栏自动隐藏与恢复动画。</p></div>
+        </div>
+        <nav class="bnav-bar mode-sliding" id="bnav-bar">
+          <div class="bnav-pill-bg" id="bnav-pill-bg"></div>
+          <button class="bnav-btn active" data-bnav-idx="0" type="button"><span>⌂</span><span class="lbl">首页</span></button>
+          <button class="bnav-btn" data-bnav-idx="1" type="button"><span>◎</span><span class="lbl">发现</span></button>
+          <div class="bnav-fab-wrap" id="bnav-fab-wrap">
+            <button class="bnav-fab" id="bnav-fab" type="button" aria-label="快捷操作">+</button>
+            <div class="bnav-quick-menu">
+              <button class="bnav-quick-chip" data-quick="拍一张" type="button">📷 拍摄</button>
+              <button class="bnav-quick-chip" data-quick="写灵感" type="button">✎ 笔记</button>
+              <button class="bnav-quick-chip" data-quick="录语音" type="button">🎙 语音</button>
+            </div>
+          </div>
+          <button class="bnav-btn" data-bnav-idx="2" type="button"><span>♡</span><span class="lbl">收藏</span></button>
+          <button class="bnav-btn" data-bnav-idx="3" type="button"><span>☺</span><span class="lbl">我的</span></button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Page Transitions 5 modes -->
+    <div class="card span-7" id="sec-transitions">
+      <div class="card-head">
+        <div>
+          <div class="card-title">5 种高级页面转场 <span class="card-en">PAGE TRANSITIONS</span></div>
+          <div class="card-sub">告别 PPT 硬切：点击下方任意旅行卡片体验对应转场（「04 手势驱动」支持直接左右拖拽）</div>
+        </div>
+        <span class="badge" id="trans-mode-badge">SHARED ELEMENT</span>
+      </div>
+      <div class="pill-tabs" id="trans-mode-tabs">
+        <button class="pill-tab active" data-trans-mode="shared" type="button">01 共享元素</button>
+        <button class="pill-tab" data-trans-mode="container" type="button">02 容器变形</button>
+        <button class="pill-tab" data-trans-mode="spatial" type="button">03 空间层级</button>
+        <button class="pill-tab" data-trans-mode="gesture" type="button">04 手势驱动</button>
+        <button class="pill-tab" data-trans-mode="mask" type="button">05 遮罩揭幕</button>
+      </div>
+
+      <div class="trans-stage" id="trans-stage">
+        <!-- Standard list view -->
+        <div class="trans-view trans-list-view" id="trans-list-view">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-size:17px;font-weight:800">去山野里走走</div>
+              <div style="font-size:12px;color:var(--text-secondary)">点击任一目的地卡片触发当前转场效果</div>
+            </div>
+            <span class="badge">意大利 · 多洛米蒂</span>
+          </div>
+          <div class="travel-grid">
+            <button class="travel-card" data-trip="braies" type="button">
+              <div class="travel-cover cover-braies"><strong style="font-size:14px">布拉耶斯湖</strong><span style="font-size:11px;opacity:.85">南蒂罗尔 · 翡翠湖岸</span></div>
+              <div class="travel-meta"><div class="t">清晨划船与环湖步道</div><div class="s">9月12日 · 1日轻徒步</div></div>
+            </button>
+            <button class="travel-card" data-trip="dolomites" type="button">
+              <div class="travel-cover cover-dolomites"><strong style="font-size:14px">多洛米蒂三日行</strong><span style="font-size:11px;opacity:.85">刀背山 · 落日余晖</span></div>
+              <div class="travel-meta"><div class="t">从山谷村落沿山脊出发</div><div class="s">9月12日–14日 · 3天2晚</div></div>
+            </button>
+            <button class="travel-card" data-trip="alps" type="button">
+              <div class="travel-cover cover-alps"><strong style="font-size:14px">山与湖之间</strong><span style="font-size:11px;opacity:.85">高山草甸 · 星空木屋</span></div>
+              <div class="travel-meta"><div class="t">私人收藏相册精选</div><div class="s">18 张实拍 · 空间退让</div></div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Detail overlay -->
+        <div class="trans-view trans-detail-view" id="trans-detail-view">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <button class="btn btn-sm" id="trans-back-btn" type="button">← 返回列表</button>
+            <span class="badge" id="trans-detail-tag">SHARED ELEMENT</span>
+          </div>
+          <div class="travel-cover cover-braies" id="trans-detail-cover" style="height:165px;border-radius:16px">
+            <strong style="font-size:20px" id="trans-detail-title">布拉耶斯湖</strong>
+            <span style="font-size:12px;opacity:.9" id="trans-detail-sub">南蒂罗尔 · 9月12日</span>
+          </div>
+          <div style="font-size:13px;color:var(--text-secondary)" id="trans-detail-body">
+            封面、日期与标题自然延续到详情页的新位置，返回时沿原路径退回，消除硬切带来的迷失感。
+          </div>
+        </div>
+
+        <!-- Gesture swipe mode -->
+        <div class="trans-view" id="trans-gesture-view" style="display:none;padding:0;overflow:hidden">
+          <div class="gesture-track" id="gesture-track">
+            <div class="gesture-slide cover-braies" style="color:#fff">
+              <div style="display:flex;justify-content:space-between"><span>01 / 03 · 手势驱动转场</span><span>左右拖动或点按钮 ⇄</span></div>
+              <div><h3 style="margin:0 0 6px;font-size:22px">布拉耶斯湖 · 跟手滑动</h3><p style="margin:0;font-size:13px;opacity:.9">拖动距离实时驱动位移，松手按速度与阈值自然吸附。</p></div>
+              <div style="display:flex;gap:8px"><button class="btn btn-sm" data-gstep="1" type="button" style="background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.3)">下一屏 →</button></div>
+            </div>
+            <div class="gesture-slide cover-dolomites" style="color:#fff">
+              <div style="display:flex;justify-content:space-between"><span>02 / 03 · 手势驱动转场</span><span>左右拖动或点按钮 ⇄</span></div>
+              <div><h3 style="margin:0 0 6px;font-size:22px">多洛米蒂三日行 · 实时进度</h3><p style="margin:0;font-size:13px;opacity:.9">拖拽过程零卡顿，半途松手平滑回弹，超过阈值自动切页。</p></div>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-sm" data-gstep="0" type="button" style="background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.3)">← 上一屏</button>
+                <button class="btn btn-sm" data-gstep="2" type="button" style="background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.3)">下一屏 →</button>
+              </div>
+            </div>
+            <div class="gesture-slide cover-alps" style="color:#fff">
+              <div style="display:flex;justify-content:space-between"><span>03 / 03 · 手势驱动转场</span><span>左右拖动或点按钮 ⇄</span></div>
+              <div><h3 style="margin:0 0 6px;font-size:22px">山与湖之间 · 弹性边界</h3><p style="margin:0;font-size:13px;opacity:.9">到边缘仍保留轻微阻尼拉感，松手柔和归位。</p></div>
+              <div style="display:flex;gap:8px"><button class="btn btn-sm" data-gstep="1" type="button" style="background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.3)">← 上一屏</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

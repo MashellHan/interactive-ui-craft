@@ -1,0 +1,230 @@
+<!-- MODULE 04: 6 COMMERCIAL FORM PATTERNS -->
+<section class="section-block" id="sec-forms">
+  <div class="section-head">
+    <div>
+      <div class="section-kicker">04 · Commercial Forms · 6 Verified Patterns</div>
+      <h2>6 种让表单告别廉价感的设计</h2>
+    </div>
+    <div class="section-desc">条件表单展开 · 实时校验反馈 · 智能搜索选择器 · 动态增减字段与实时合计 · 多步骤表单 · 提交状态变形与回执</div>
+  </div>
+  <div class="bento-grid">
+    <!-- 01 Conditional Fields -->
+    <div class="card span-6" data-pattern="conditional-fields">
+      <div class="card-head">
+        <div>
+          <div class="card-title">01 · 条件表单展开 <span class="card-en">CONDITIONAL FIELDS</span></div>
+          <div class="card-sub">Forma Space 创建工作空间：仅在选中「团队项目」时丝滑展开协作配置</div>
+        </div>
+        <span class="badge" id="cond-badge">团队模式</span>
+      </div>
+      <div class="radio-cards" id="cond-radios">
+        <button class="radio-card" data-proj="personal" type="button">
+          <div style="font-size:13px;font-weight:700">个人项目</div>
+          <div style="font-size:11px;color:var(--text-secondary)">仅自己可见，极速创建</div>
+        </button>
+        <button class="radio-card active" data-proj="team" type="button">
+          <div style="font-size:13px;font-weight:700">团队项目</div>
+          <div style="font-size:11px;color:var(--text-secondary)">多人协作与角色权限</div>
+        </button>
+      </div>
+      <div class="cond-panel open" id="cond-panel">
+        <div class="cond-inner">
+          <div class="cond-box">
+            <div>
+              <label class="field-label" for="cond-team-name">团队名称</label>
+              <input class="input-box" id="cond-team-name" value="Design Systems Core" />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <div>
+                <label class="field-label" for="cond-invite">邀请协作者邮箱</label>
+                <input class="input-box" id="cond-invite" placeholder="alex@studio.io" value="lin@forma.design" />
+              </div>
+              <div>
+                <label class="field-label" for="cond-role">默认访问权限</label>
+                <select class="input-box" id="cond-role"><option>可编辑（Editor）</option><option>仅查看（Viewer）</option><option>管理员（Admin）</option></select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 Inline Validation -->
+    <div class="card span-6" data-pattern="inline-validation">
+      <div class="card-head">
+        <div>
+          <div class="card-title">02 · 实时校验反馈 <span class="card-en">INLINE VALIDATION</span></div>
+          <div class="card-sub">4 段式密码强度条 + 2×2 规则胶囊 + 确认一致绿标，告别提交才报红</div>
+        </div>
+        <span class="badge badge-ok" id="pw-level-badge">强密码 4/4</span>
+      </div>
+      <div>
+        <label class="field-label" for="pw-input">设置访问密码</label>
+        <input class="input-box" id="pw-input" type="text" value="Craft2026!" autocomplete="off" />
+        <div class="pw-meter" id="pw-meter">
+          <div class="pw-seg s4"></div><div class="pw-seg s4"></div><div class="pw-seg s4"></div><div class="pw-seg s4"></div>
+        </div>
+        <div class="rule-pills">
+          <div class="rule-pill pass" id="rule-len">✓ 至少 8 位字符</div>
+          <div class="rule-pill pass" id="rule-alpha">✓ 包含英文字母</div>
+          <div class="rule-pill pass" id="rule-num">✓ 包含数字</div>
+          <div class="rule-pill pass" id="rule-sym">✓ 包含特殊字符</div>
+        </div>
+      </div>
+      <div>
+        <label class="field-label" for="pw-confirm">确认密码</label>
+        <input class="input-box" id="pw-confirm" type="text" value="Craft2026!" autocomplete="off" />
+        <div style="font-size:11px;margin-top:5px;color:var(--success);font-weight:600" id="pw-match-msg">✓ 两次输入密码一致</div>
+      </div>
+    </div>
+
+    <!-- 03 Searchable Select -->
+    <div class="card span-6" data-pattern="searchable-select">
+      <div class="card-head">
+        <div>
+          <div class="card-title">03 · 智能搜索选择器 <span class="card-en">SEARCHABLE SELECT</span></div>
+          <div class="card-sub">融合头像、职位副标、实时搜索与已选标签胶囊的协作者选择器</div>
+        </div>
+        <span class="badge tnum" id="combo-count-badge">已选 2 人</span>
+      </div>
+      <div class="chip-wrap" id="combo-chips"></div>
+      <input class="input-box" id="combo-search" placeholder="搜索姓名或职位（如 动效 / 前端 / 视觉）…" />
+      <div class="combo-list" id="combo-list"></div>
+    </div>
+
+    <!-- 04 Dynamic Fields -->
+    <div class="card span-6" data-pattern="dynamic-fields">
+      <div class="card-head">
+        <div>
+          <div class="card-title">04 · 动态增减字段 <span class="card-en">DYNAMIC FIELDS</span></div>
+          <div class="card-sub">商业报价单动态增删服务项，底部实时滚动计算合计金额</div>
+        </div>
+        <button class="btn btn-sm btn-primary" id="quote-add-btn" type="button">+ 添加服务项</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px" id="quote-rows"></div>
+      <div class="quote-total-bar">
+        <div>
+          <div style="font-size:11px;opacity:.7">含税商业报价合计（实时计算）</div>
+          <div style="font-size:11px;opacity:.55" id="quote-item-count">共 3 项服务</div>
+        </div>
+        <div class="tnum" style="font-size:20px;font-weight:800;color:#a8b5e8" id="quote-total">¥8,106.05</div>
+      </div>
+    </div>
+
+    <!-- 05 Multi-step Form -->
+    <div class="card span-6" data-pattern="multi-step-form">
+      <div class="card-head">
+        <div>
+          <div class="card-title">05 · 多步骤表单 <span class="card-en">MULTI-STEP FORM</span></div>
+          <div class="card-sub">左栏深色步骤导览 + 右栏细进度条，内容、容器与进度同步过渡</div>
+        </div>
+        <span class="badge tnum" id="wiz-badge">步骤 1 / 3</span>
+      </div>
+      <div class="wizard-shell">
+        <div class="wizard-rail" id="wiz-rail">
+          <div class="wizard-step-item active" data-wstep="1"><span>01</span><span>联系人</span></div>
+          <div class="wizard-step-item" data-wstep="2"><span>02</span><span>店铺资料</span></div>
+          <div class="wizard-step-item" data-wstep="3"><span>03</span><span>审核确认</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;justify-content:space-between;gap:10px">
+          <div>
+            <div class="wizard-progress"><div class="wizard-progress-fill" id="wiz-progress" style="width:33.3%"></div></div>
+            <div id="wiz-body">
+              <div style="font-size:13px;font-weight:700;margin-bottom:8px">填写主要负责人</div>
+              <label class="field-label" for="wiz-name">联系人姓名</label>
+              <input class="input-box" id="wiz-name" value="陈知行" />
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px">
+            <button class="btn btn-sm" id="wiz-prev" type="button" disabled>← 上一步</button>
+            <button class="btn btn-sm btn-primary" id="wiz-next" type="button">下一步 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 06 Submit Button Morph -->
+    <div class="card span-6" data-pattern="submit-button-morph">
+      <div class="card-head">
+        <div>
+          <div class="card-title">06 · 提交状态变形 <span class="card-en">SUBMIT BUTTON MORPH</span></div>
+          <div class="card-sub">按钮原地完成「提交 → 加载中 → ✓ 发布成功」变形，下方展开精致回执卡</div>
+        </div>
+        <button class="btn btn-sm" id="form-morph-reset" type="button">↺ 重置</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div><label class="field-label" for="rel-name">发布版本</label><input class="input-box" id="rel-name" value="v2.4.0 · Design Refresh" /></div>
+        <div><label class="field-label" for="rel-env">目标环境</label><input class="input-box" id="rel-env" value="Production Edge" /></div>
+      </div>
+      <button class="morph-submit-btn" id="form-morph-btn" type="button">发布项目到生产环境</button>
+      <div class="cond-panel" id="form-receipt-panel">
+        <div class="cond-inner">
+          <div class="cond-box" style="border-style:solid;border-color:rgba(74,222,128,0.35);background:var(--success-soft)">
+            <div style="font-size:13px;font-weight:700;color:var(--success)">✓ 项目发布成功 · Receipt #FD-2026</div>
+            <div style="font-size:12px;color:var(--text-secondary)">静态资源已分发至全球节点，状态页与团队 Webhook 已自动同步。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 05: 5-LAYER FEEDBACK HIERARCHY -->
+<section class="section-block" id="sec-feedback">
+  <div class="section-head">
+    <div>
+      <div class="section-kicker">05 · Feedback Hierarchy · 5 Distinct Overlay Layers</div>
+      <h2>5 层提示框精准选型：别再把所有提示框都叫弹窗！</h2>
+    </div>
+    <div class="section-desc">在真实「FlowDesk 设计工作区」中分别触发 Toast（局部轻提示）、Tooltip（悬停纯文）、Message（顶部全局消息）、Popover（按钮旁交互卡片）、Modal（高危强阻断）</div>
+  </div>
+  <div class="bento-grid">
+    <div class="card span-12">
+      <div class="flowdesk-bar">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="avatar-dot" style="background:linear-gradient(135deg,#0ea5e9,#6366f1)">F</span>
+          <div>
+            <div style="font-size:14px;font-weight:700">FlowDesk · 设计工作区 / 重要合同.pdf</div>
+            <div style="font-size:11px;color:var(--text-secondary)">点击右侧 5 个工作区按钮分别体验 5 种正确反馈层级</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-sm" id="fb-toast-btn" type="button" data-pattern="toast">💾 保存（Toast）</button>
+          <div class="tooltip-wrap" data-pattern="tooltip">
+            <button class="btn btn-sm" id="fb-tooltip-btn" type="button">ⓘ 快捷键（Tooltip）</button>
+            <span class="tooltip-bubble">纯文字微说明：按 ⌘S 随时保存草稿</span>
+          </div>
+          <button class="btn btn-sm" id="fb-message-btn" type="button" data-pattern="message">⟳ 立即同步（Message）</button>
+          <div class="popover-anchor" data-pattern="popover">
+            <button class="btn btn-sm btn-primary" id="fb-popover-btn" type="button">↗ 共享（Popover）</button>
+            <div class="popover-card" id="fb-popover-card">
+              <div style="font-size:13px;font-weight:700">共享设计文档</div>
+              <div style="font-size:11px;color:var(--text-secondary)">拥有链接的团队成员可直接评论</div>
+              <input class="input-box" id="fb-share-url" value="https://flowdesk.app/doc/contract-2026" readonly />
+              <div style="display:flex;justify-content:flex-end;gap:6px">
+                <button class="btn btn-sm" id="fb-popover-close" type="button">关闭</button>
+                <button class="btn btn-sm btn-primary" id="fb-copy-link" type="button">复制链接</button>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-sm btn-danger" id="fb-modal-btn" type="button" data-pattern="modal">🗑 删除合同（Modal）</button>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto">
+        <table class="matrix-table">
+          <thead>
+            <tr><th>层级术语</th><th>阻断程度</th><th>典型触发场景</th><th>核心规范 / 防踩坑</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>01 · Toast（轻提示）</strong></td><td><span class="badge badge-ok">零阻断</span></td><td>右上角「✓ 已保存」、复制成功</td><td>2 秒自动消失带进度条，不打断当前编辑</td></tr>
+            <tr><td><strong>02 · Tooltip（气泡提示）</strong></td><td><span class="badge badge-ok">零阻断</span></td><td>悬停/聚焦图标按钮解释含义</td><td><strong>仅放纯文字</strong>，绝不塞按钮或表单控件</td></tr>
+            <tr><td><strong>03 · Message（全局消息）</strong></td><td><span class="badge badge-warn">轻关注</span></td><td>顶部居中「! 网络连接失败，请重试」</td><td>用于系统/网络级全局反馈，区别于局部 Toast</td></tr>
+            <tr><td><strong>04 · Popover（气泡卡片）</strong></td><td><span class="badge badge-warn">局部交互</span></td><td>点击「共享」在按钮旁展开链接与复制</td><td>紧贴触发按钮，承载轻量交互，点外部即收起</td></tr>
+            <tr><td><strong>05 · Modal（模态弹窗）</strong></td><td><span class="badge badge-danger">强阻断</span></td><td>删除「重要合同.pdf」不可逆确认</td><td>背景模糊 + 焦点锁定 + Esc 退出，严禁滥用</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
