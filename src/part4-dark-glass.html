@@ -1,0 +1,151 @@
+<!-- MODULE 08: DARK MODE 4 CORE FIXES (VERIFIED VIDEO 8) -->
+<section class="section-block" id="sec-dark-mode">
+  <div class="section-head">
+    <div>
+      <div class="section-kicker">08 · Commercial Dark Mode · 4 Exact Fixes</div>
+      <h2>深色模式就改这四处：告别刺眼与廉价感</h2>
+    </div>
+    <div class="section-desc">01 背景（基底和卡片分开） · 02 文字（标题/正文/说明分三档主次） · 03 颜色（克制降饱和强调色） · 04 层级（用表面明度区分前后）</div>
+  </div>
+  <div class="bento-grid">
+    <div class="card span-12" data-pattern="dark-mode-4-fixes">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Before / After 实时对照实验室 <span class="card-en">DARK MODE CRAFT</span></div>
+          <div class="card-sub">勾选下方 4 项改造开关，逐项观察廉价纯黑界面如何升级为商业级深色模式</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap" id="dm-toggles">
+          <button class="pill-tab active" data-dm="bg" type="button">✓ 01 背景分离</button>
+          <button class="pill-tab active" data-dm="text" type="button">✓ 02 文字分层</button>
+          <button class="pill-tab active" data-dm="accent" type="button">✓ 03 降饱和强调色</button>
+          <button class="pill-tab active" data-dm="elev" type="button">✓ 04 表面海拔层级</button>
+        </div>
+      </div>
+
+      <div class="dm-compare">
+        <!-- Cheap pure black -->
+        <div class="dm-panel dm-bad">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong style="font-size:14px">✗ 廉价刺眼版（常见 AI 默认）</strong>
+            <span style="font-size:11px;padding:2px 8px;border-radius:99px;background:#262626;color:#fff">#000000 死黑</span>
+          </div>
+          <div class="dm-card">
+            <div style="font-size:15px;font-weight:700;color:#ffffff">月度账单总览</div>
+            <div style="font-size:12px;color:#ffffff;margin:4px 0 10px">正文与说明全部 #FFFFFF 纯白，对比过曝、主次不分。</div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <span class="dm-btn">立即升级 Pro</span>
+              <span style="font-size:11px;color:#0066ff">高饱和荧光蓝在黑底上发虚刺眼</span>
+            </div>
+          </div>
+          <div style="font-size:11px;color:#d4d4d4">问题总结：底色和卡片糊成一团黑；纯白文字刺眼；荧光强调色违和；弹层靠黑阴影根本看不出前后关系。</div>
+        </div>
+
+        <!-- Crafted Commercial Dark (reacts live to the 4 toggles!) -->
+        <div class="dm-panel dm-good" id="dm-live-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong style="font-size:14px" id="dm-live-title">✓ 商业级 Craft Dark（4/4 已开启）</strong>
+            <span style="font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(168,181,232,0.18);color:#a8b5e8">#0B0F19 → #141C2E</span>
+          </div>
+          <div class="dm-card" id="dm-live-card">
+            <div style="font-size:15px;font-weight:700" id="dm-t1">月度账单总览（一级标题 #F1F5F9）</div>
+            <div style="font-size:12px;margin:4px 0 3px;color:#94a3b8" id="dm-t2">二级正文使用柔和冷灰 #94A3B8，长时间阅读不疲劳。</div>
+            <div style="font-size:11px;margin-bottom:10px;color:#64748b" id="dm-t3">三级辅助说明 #64748B · 上次更新 2 分钟前</div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <span class="dm-btn" id="dm-live-btn">立即升级 Pro</span>
+              <span style="font-size:11px;color:#94a3b8">降饱和薰衣草蓝 #A8B5E8 配深字，柔和统一</span>
+            </div>
+          </div>
+          <div class="elev-ladder" id="dm-elev-ladder">
+            <div class="elev-step" style="background:#0b0f19"><strong>L0 画布</strong><br><span style="color:#64748b">#0B0F19</span></div>
+            <div class="elev-step" style="background:#121827"><strong>L1 卡片</strong><br><span style="color:#94a3b8">#121827</span></div>
+            <div class="elev-step" style="background:#192238"><strong>L2 浮层</strong><br><span style="color:#94a3b8">#192238</span></div>
+            <div class="elev-step" style="background:#232f4d;box-shadow:inset 0 1px 0 rgba(255,255,255,0.14)"><strong>L3 弹窗</strong><br><span style="color:#cbd5e1">#232F4D</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 09: LIQUID GLASS 4-STEP OPTICAL LAB (VERIFIED VIDEO 7) -->
+<section class="section-block" id="sec-liquid-glass">
+  <div class="section-head">
+    <div>
+      <div class="section-kicker">09 · Liquid Glass Material · 4 Cumulative Optical Steps</div>
+      <h2>4 步打造商业级液态玻璃效果</h2>
+    </div>
+    <div class="section-desc">01 通透（TRANSMISSION）→ 02 折射（REFRACTION 边缘弯折）→ 03 光影（LIGHTING 塑形厚度）→ 04 动态反馈（RESPONSE 跟手变形与液滴融合）</div>
+  </div>
+  <div class="bento-grid">
+    <div class="card span-12" data-pattern="liquid-glass-4-steps">
+      <div class="card-head">
+        <div>
+          <div class="card-title">AURAL 液态玻璃光学材质实验室 <span class="card-en">LIQUID GLASS LAB</span></div>
+          <div class="card-sub">逐层开关 4 个光学步骤观察背后斜纹穿透与边缘折射；拖动下方滑块体验双控件液滴拉伸融合</div>
+        </div>
+        <div class="pill-tabs" id="glass-step-tabs">
+          <button class="pill-tab active" data-gstep="1" type="button">01 通透</button>
+          <button class="pill-tab active" data-gstep="2" type="button">02 折射</button>
+          <button class="pill-tab active" data-gstep="3" type="button">03 光影</button>
+          <button class="pill-tab active" data-gstep="4" type="button">04 动态反馈</button>
+        </div>
+      </div>
+
+      <!-- Inline SVG filters for real optical refraction + gooey droplet merge -->
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+          <filter id="liquid-refract-filter" x="-8%" y="-8%" width="116%" height="116%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.015 0.03" numOctaves="2" seed="7" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <filter id="gooey-merge-filter">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur"/>
+            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo"/>
+            <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+          </filter>
+        </defs>
+      </svg>
+
+      <div class="glass-stage" id="glass-stage">
+        <div class="glass-aural step-1 step-2 step-3 step-4" id="glass-aural-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#38bdf8,#c084fc);display:grid;place-items:center;font-weight:800">♫</div>
+              <div>
+                <div style="font-size:14px;font-weight:800">AURAL · Midnight Refraction</div>
+                <div style="font-size:11px;opacity:.85" id="glass-step-readout">当前生效：通透 + 边缘折射 + 光影厚度 + 动态响应</div>
+              </div>
+            </div>
+            <button class="btn btn-sm" id="glass-play-btn" type="button" style="background:rgba(255,255,255,0.22);color:#fff;border-color:rgba(255,255,255,0.38)">▶ 播放</button>
+          </div>
+          <div style="margin-top:12px;height:4px;border-radius:99px;background:rgba(255,255,255,0.22);overflow:hidden">
+            <div style="width:58%;height:100%;background:linear-gradient(90deg,#7dd3fc,#f0abfc)"></div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(15,23,42,0.42);backdrop-filter:blur(10px);padding:10px 18px;border-radius:16px;border:1px solid rgba(255,255,255,0.18)">
+          <div style="font-size:11px;color:#e2e8f0;font-weight:600">04 RESPONSE · 拖动调节两颗玻璃液滴距离，观察拉伸融合与平滑分离</div>
+          <div class="gooey-stage">
+            <div class="gooey-drop" id="goo-left" style="transform:translateX(-22px)"></div>
+            <div class="gooey-drop" id="goo-right" style="transform:translateX(22px)"></div>
+          </div>
+          <input id="goo-slider" type="range" min="10" max="68" value="22" style="width:200px;accent-color:#7dd3fc" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Global Feedback Overlays (Message / Toast / Modal) -->
+<div class="global-message-stack" id="global-message-stack" aria-live="polite"></div>
+<div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+<div class="modal-backdrop" id="fb-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="fb-modal-title">
+  <div class="modal-box">
+    <h3 id="fb-modal-title" style="margin:0 0 8px;font-size:16px">确认永久删除「重要合同.pdf」？</h3>
+    <p style="margin:0 0 18px;font-size:13px;color:var(--text-secondary)">此操作不可撤销，所有已共享的外部访问链接将立即失效。高危不可逆动作才应使用强阻断 Modal。</p>
+    <div style="display:flex;justify-content:flex-end;gap:8px">
+      <button class="btn btn-sm" id="fb-modal-cancel" type="button">取消（Esc）</button>
+      <button class="btn btn-sm btn-danger" id="fb-modal-confirm" type="button">确认删除</button>
+    </div>
+  </div>
+</div>
